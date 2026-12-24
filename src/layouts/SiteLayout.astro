@@ -7,6 +7,9 @@ const { title, description, ogType = 'website' } = Astro.props;
 const SITE_URL = 'https://pet-health-blog.pages.dev';
 const SITE_NAME = 'Pet Health Blog';
 const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).href;
+// 確認用URL（main以外のブランチ）は検索に出さない
+const branch = process.env.CF_PAGES_BRANCH;
+const isPreview = branch !== undefined && branch !== 'main';
 ---
 <!doctype html>
 <html lang="ja">
@@ -16,6 +19,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).href;
     <meta name="viewport" content="width=device-width" />
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalUrl} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="ja_JP" />
