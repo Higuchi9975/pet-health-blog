@@ -9,6 +9,11 @@ titleLines:
   - "犬に危ないものは？"
 breadcrumbTitle: "年末年始のごちそうと犬"
 subtitle: "食べてしまったときの対応と、予防のコツ。"
+image:
+  src: "/images/gochisou-hero.jpg"
+  alt: "ごちそうが並んだテーブルのそばでおすわりして見上げるキャバリアのイラストと「犬に危ない年末年始のごちそう」の文字"
+  width: 1760
+  height: 800
 draft: false
 ---
 
